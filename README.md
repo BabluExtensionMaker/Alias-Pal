@@ -110,4 +110,4 @@ Click the puzzle-piece icon in the toolbar, then click the pin next to **Alias-P
 
 ## Privacy
 
-Everything is stored locally on your device, and there is no account and no tracking. See [privacy.html](privacy.html) for details.
+Everything is stored locally on your device, and there is no account and no tracking. 
