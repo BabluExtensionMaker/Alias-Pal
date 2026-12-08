@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AliasPal privacy policy</title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 20px;color:#1b1d28}
+h1{font-size:26px}h2{font-size:18px;margin-top:28px}code{background:#f0f1f7;padding:1px 5px;border-radius:5px}
+@media(prefers-color-scheme:dark){body{background:#16171f;color:#eceef6}code{background:#2a2c3a}}
+</style></head><body>
+<h1>AliasPal privacy policy</h1>
+<p>Last updated: 21 November 2026</p>
+<p>AliasPal has no account, no server and no analytics. We do not collect, sell or share your data. Everything below stays in your browser unless a feature you use needs to contact a temp-mail provider.</p>
+
+<h2>What is stored, and where</h2>
+<ul>
+<li><b>Alias settings</b> (your email or catch-all domain, style, suffix length): <code>chrome.storage.sync</code>, so your browser may sync it between your devices.</li>
+<li><b>Alias history</b> and <b>temp-inbox data</b> (addresses, provider session tokens, which providers a site refused): <code>chrome.storage.local</code>, on this device only.</li>
+<li><b>Saved logins</b> (site, username, email, password): encrypted with AES-256-GCM using a key derived from your vault passphrase (PBKDF2-SHA256, 600,000 iterations). The encrypted blob is in <code>chrome.storage.local</code>. The passphrase is never stored. The unlock key is held in session memory only and cleared after 8 hours of inactivity or when you lock the vault. We cannot recover a forgotten passphrase.</li>
+</ul>
+
+<h2>Network requests</h2>
+<p>AliasPal contacts only the temp-mail providers you have enabled: <code>api.tempmail.co</code>, <code>api.mail.tm</code>, <code>api.mail.gw</code> and <code>api.guerrillamail.com</code>. If you add a TempMail.co API token it is stored on this device and sent only to api.tempmail.co. These requests carry the temporary address you created and are made by the extension's background worker, never by web pages. Those services have their own privacy policies and terms. Mail sent to a temp inbox passes through them and may be readable by others, so do not use temp inboxes for accounts you need to keep.</p>
+<p>No page content, passwords, aliases or history are sent to us or to any other third party.</p>
+
+<h2>Page access</h2>
+<p>The extension runs on web pages so it can show the @ button and fill sign-in and sign-up forms. It reads form fields and visible error messages on the page you are using in order to do that. It does not record browsing history, and a web page cannot read your vault: a page can only ask for the saved login for its own site, through the extension.</p>
+
+<h2>Your control</h2>
+<p>You can delete aliases, temp inboxes and saved logins in the popup, delete the whole vault, or remove the extension to erase all of its data.</p>
+
+<h2>Contact</h2>
+<p>Questions or requests: open an issue on the project's GitHub page, or email <code>YOUR-EMAIL@example.com</code>.</p>
+</body></html>

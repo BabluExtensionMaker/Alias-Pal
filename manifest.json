@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "AliasPal",
+  "version": "1.3.0",
+  "description": "Sign up and log in with unique email aliases, generated passwords and disposable inboxes that fall back across providers.",
+  "permissions": ["storage", "activeTab", "contextMenus"],
+  "host_permissions": [
+    "https://api.mail.tm/*",
+    "https://api.mail.gw/*",
+    "https://api.guerrillamail.com/*",
+    "https://api.tempmail.co/*"
+  ],
+  "action": {
+    "default_title": "AliasPal",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["shared.js", "forms.js", "autorun.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    }
+  ]
+}

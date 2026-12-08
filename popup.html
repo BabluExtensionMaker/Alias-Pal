@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AliasPal</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon-32.png" alt="" width="22" height="22">
+    <h1>AliasPal</h1>
+    <span id="site-label" class="chip" hidden></span>
+  </header>
+
+  <nav id="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" data-tab="site" aria-selected="true">Site</button>
+    <button role="tab" data-tab="vault" aria-selected="false">Logins</button>
+    <button role="tab" data-tab="inbox" aria-selected="false">Inbox</button>
+    <button role="tab" data-tab="history" aria-selected="false">History</button>
+    <button role="tab" data-tab="settings" aria-selected="false" aria-label="Settings" title="Settings">&#9881;</button>
+  </nav>
+
+  <main>
+    <section class="pane" id="site-section" data-pane="site">
+      <p id="site-unsupported" class="hint" hidden>Open a regular website to create an alias for it.</p>
+      <div id="site-body" hidden>
+        <div class="alias-box">
+          <code id="current-alias">-</code>
+          <button id="copy-current" class="ghost" type="button">Copy</button>
+        </div>
+        <p id="site-hint" class="hint"></p>
+        <button id="new-alias" class="primary" type="button">Generate alias</button>
+      </div>
+      <details class="more">
+        <summary>How the @ button works</summary>
+        <p class="hint">Click into a login or sign-up field and press <b>@</b>. AliasPal fills the form, submits it, and retries by itself if the site refuses. The <b>&#9662;</b> next to it has more choices.</p>
+      </details>
+    </section>
+
+    <section class="pane" id="auto-section" data-pane="vault" hidden>
+      <div class="section-head">
+        <h2>Saved logins</h2>
+        <span id="vault-chip" class="chip">vault</span>
+      </div>
+
+      <form id="vault-setup" hidden novalidate>
+        <label class="field"><span>Create a vault passphrase (8+ characters)</span><input id="vs-pass" type="password" autocomplete="new-password"></label>
+        <label class="field"><span>Repeat it</span><input id="vs-pass2" type="password" autocomplete="new-password"></label>
+        <p class="hint">No recovery: if you forget it, saved logins are gone.</p>
+        <button class="primary" type="submit">Create vault</button>
+      </form>
+
+      <form id="vault-locked" hidden novalidate>
+        <label class="field"><span>Vault passphrase</span><input id="vl-pass" type="password" autocomplete="current-password"></label>
+        <button class="primary" type="submit">Unlock</button>
+        <div class="row" style="margin-top:8px"><span></span><button id="vault-reset-locked" class="ghost danger" type="button">Forgot it? Delete the vault</button></div>
+      </form>
+
+      <div id="vault-open" hidden>
+        <input id="vault-search" type="search" placeholder="Search saved logins" autocomplete="off">
+        <ul id="vault-list"></ul>
+        <p id="vault-empty" class="hint" hidden>No saved logins yet. They appear here after AliasPal signs you up somewhere.</p>
+        <div class="row">
+          <button id="vault-lock" class="ghost" type="button">Lock now</button>
+          <button id="vault-reset" class="ghost danger" type="button">Delete vault</button>
+        </div>
+      </div>
+      <p id="vault-error" class="error" hidden></p>
+
+      <details id="auto-settings" class="more">
+        <summary>Auto sign-in options</summary>
+        <label class="check"><input id="auto-submit" type="checkbox"><span>Submit the form for me</span></label>
+        <label class="check"><input id="auto-codes" type="checkbox"><span>Paste verification codes from temp-inbox mail</span></label>
+        <label class="check"><input id="auto-links" type="checkbox"><span>Open verification links from temp-inbox mail</span></label>
+        <label class="field inline"><span>Max attempts per form</span><input id="auto-max" type="number" min="1" max="8"></label>
+        <label class="field">
+          <span>Email for sign-ups</span>
+          <select id="auto-email">
+            <option value="auto">My alias if set up, otherwise a temp inbox</option>
+            <option value="alias">Always my alias</option>
+            <option value="temp">Always a temp inbox</option>
+          </select>
+        </label>
+        <p class="hint">It stops on a CAPTCHA, a lockout, or a saved login the site says is wrong, and never ticks terms boxes.</p>
+      </details>
+    </section>
+
+    <section class="pane" id="temp-section" data-pane="inbox" hidden>
+      <div class="section-head">
+        <h2>Temp inbox</h2>
+        <span id="temp-expiry" class="chip" hidden></span>
+      </div>
+      <p id="temp-empty" class="hint">A throwaway inbox for sites you don't trust.</p>
+      <div id="temp-body" hidden>
+        <select id="temp-select" aria-label="Choose a temp inbox"></select>
+        <div class="alias-box">
+          <code id="temp-address">-</code>
+          <button id="temp-copy" class="ghost" type="button">Copy</button>
+        </div>
+        <ul id="temp-messages"></ul>
+        <p id="temp-note" class="hint" hidden></p>
+        <div class="row">
+          <button id="temp-refresh" class="ghost" type="button">Refresh</button>
+          <button id="temp-delete" class="ghost danger" type="button">Delete inbox</button>
+        </div>
+      </div>
+      <button id="temp-new" class="primary" type="button">New temp inbox</button>
+      <p id="temp-error" class="error" hidden></p>
+      <details id="temp-providers" class="more">
+        <summary>Providers and fallback</summary>
+        <ul id="provider-list"></ul>
+        <label class="check"><input id="temp-auto" type="checkbox"><span>Switch provider automatically when a site refuses the address</span></label>
+        <label class="field inline"><span>Max providers to try per site</span><input id="temp-max" type="number" min="1" max="8"></label>
+        <p class="hint">Free third-party services (Mail.tm, Mail.gw, Guerrilla Mail). Inboxes are short-lived and may be readable by others, so never use one for an account you need to keep.</p>
+      </details>
+    </section>
+
+    <section id="settings" class="pane" data-pane="settings" hidden>
+      <div class="section-head"><h2>Alias settings</h2></div>
+      <form id="settings-form" novalidate>
+        <fieldset>
+          <legend>Alias style</legend>
+          <label class="radio">
+            <input type="radio" name="mode" value="plus">
+            <span>
+              <strong>Plus address</strong>
+              <small>you+site.k3x9@gmail.com. Works with Gmail, iCloud, Fastmail and many others.</small>
+            </span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="mode" value="catchall">
+            <span>
+              <strong>Custom domain</strong>
+              <small>site.k3x9@yourdomain.com. Needs a catch-all mailbox; harder for sites to strip.</small>
+            </span>
+          </label>
+        </fieldset>
+
+        <label class="field">
+          <span id="base-label">Your email address</span>
+          <input id="base" type="text" autocomplete="off" spellcheck="false">
+        </label>
+
+        <label class="field inline">
+          <span>Random suffix length</span>
+          <input id="suffix-len" type="number" min="3" max="10">
+        </label>
+
+        <label class="check">
+          <input id="reuse" type="checkbox">
+          <span>Reuse my alias on sites I've already used</span>
+        </label>
+
+        <p class="preview">Preview: <code id="preview">-</code></p>
+        <p id="settings-error" class="error" hidden></p>
+        <button id="save" class="primary" type="submit">Save settings</button>
+      </form>
+      <p class="about">AliasPal 1.2 &middot; everything stays on this device. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+    </section>
+
+    <section class="pane" data-pane="history" hidden>
+      <div class="section-head">
+        <h2>History</h2>
+        <span id="count" class="chip"></span>
+      </div>
+      <input id="search" type="search" placeholder="Search aliases or sites" autocomplete="off">
+      <ul id="list"></ul>
+      <p id="empty" class="hint" hidden>No aliases yet.</p>
+      <div class="row">
+        <button id="export" class="ghost" type="button">Export CSV</button>
+        <button id="clear" class="ghost danger" type="button">Clear all</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+  <script src="inbox.js"></script>
+  <script src="vault-ui.js"></script>
+  <script src="tabs.js"></script>
+</body>
+</html>
