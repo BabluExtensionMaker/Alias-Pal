@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="icons/icon128.png" alt="Alias-Pal logo" width="128" height="128">
+  <img src="icons/icon-128.png" alt="Alias-Pal logo" width="128" height="128">
 </p>
 
 <h1 align="center">Alias-Pal</h1>
